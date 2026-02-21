@@ -253,8 +253,8 @@ let rocket = {
   x: 0, y: 0, vy: 0, vx: 0,
   width: 22, height: 34,
   thrust: false,
-  thrustPower: -520,
-  gravity: 400,
+  thrustPower: -900,
+  gravity: 280,
   trail: [],
   angle: 0,
   alive: true,
@@ -393,7 +393,7 @@ function getDifficulty() {
     asteroidInterval: Math.max(0.35, 1.6 - t * 0.018),
     asteroidSpeed: Math.min(340, 110 + t * 4.5),
     maxSize: Math.min(55, 40 + t * 0.3),
-    gravity: Math.min(520, 400 + t * 2),
+    gravity: Math.min(400, 280 + t * 1.5),
   };
 }
 
@@ -432,7 +432,7 @@ function update(dt) {
   }
 
   rocket.vy += rocket.gravity * dt;
-  rocket.vy = Math.max(-400, Math.min(400, rocket.vy));
+  rocket.vy = Math.max(-350, Math.min(350, rocket.vy));
   rocket.y += rocket.vy * dt;
 
   // Gentle tilt based on velocity
